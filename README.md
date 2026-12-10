@@ -2,10 +2,14 @@
 
 Scripts for SocialMint's internal client operations.
 
-## Onboarding form
+## Tracker helper
 
-`onboarding-form.gs` creates the client onboarding Google Form and sends its responses to the client tracker spreadsheet.
+`tracker-helper.gs` runs inside the client tracker spreadsheet.
 
-1. Copy `config.example.gs` to `config.gs` and fill in your Drive IDs.
-2. Create a project at script.google.com and add both files.
-3. Run `createOnboardingForm` and approve the permission prompt.
+1. Open the tracker, then Extensions > Apps Script.
+2. Paste the file, save, choose `setup` in the toolbar and press Run once. Approve Google's permission prompt.
+
+After that it:
+- sets "Stage since" and logs to a History tab whenever Stage changes;
+- creates the client onboarding form and a team-only "Add a client" form, and puts both links on the Start here tab;
+- adds a row to Clients for each "Add a client" submission.
